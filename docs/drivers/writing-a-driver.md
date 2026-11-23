@@ -191,6 +191,35 @@ The HAL handle is for the `bm_i2c_hal_irq_after()` (one more run after some mill
 ext-i2c; the service lives until shutdown). `pause(true)` drops new edges and a pending `after()` run, while a run
 already taken completes; `pause(false)` on a handle that is not paused does nothing. This needs a HAL that provides `php-baremetal/i2c-hal` 1.2.
 
+### A chip without a wired INT line
+
+With pin `-1`, `bm_i2c_device_irq()` starts the same service without a line (a HAL that provides
+`php-baremetal/i2c-hal` 1.3): no GPIO is touched, and the service runs only when the driver asks with
+`bm_i2c_hal_irq_after()`. A driver reads its chip on a timer this way: it asks for the first run right after
+starting the service, then for the next one from inside the service, every few milliseconds while its events are on.
+The service still runs on the executor, so it reads the chip exactly as with a line. When the HAL cannot start it,
+the message is `<Class>: cannot start the interrupt service without a pin`. Require `php-baremetal/i2c-hal` `^1.3`
+in the driver's `composer.json`.
+
+<!-- @code-block language="c" label="A service on a timer" -->
+```c
+static bm_err_t xyz_service(i2c_dev_t *d)
+{
+    xyz_state *st = bm_i2c_dev_state(d);
+    bm_err_t err = xyz_read_and_emit(d, st);
+    bm_i2c_hal_irq_after(st->irq, st->period_ms);   /* the next look */
+    return err;
+}
+
+/* in the method that turns the events on */
+void *irq = bm_i2c_device_irq(self, -1);
+if (irq) {
+    st->irq = irq;                    /* before the first run */
+    bm_i2c_hal_irq_after(irq, 0);     /* the first look, now */
+}
+```
+<!-- @endcode-block -->
+
 ## Transport functions
 
 From `bm_i2c.h`, included by `bm_i2c_driver.h`. Each call is routed by the bus's owner (under the bus lock for

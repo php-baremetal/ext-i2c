@@ -86,7 +86,11 @@ void *bm_i2c_device_irq(zend_object *dev, int pin)
     }
     d->irq = bm_i2c_hal_irq_start(d, pin);
     if (!d->irq) {
-        zend_throw_error(NULL, "%s: cannot start the interrupt service on pin %d", ZSTR_VAL(dev->ce->name), pin);
+        if (pin == -1) {
+            zend_throw_error(NULL, "%s: cannot start the interrupt service without a pin", ZSTR_VAL(dev->ce->name));
+        } else {
+            zend_throw_error(NULL, "%s: cannot start the interrupt service on pin %d", ZSTR_VAL(dev->ce->name), pin);
+        }
     }
     return d->irq;
 }

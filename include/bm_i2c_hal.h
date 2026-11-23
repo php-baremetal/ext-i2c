@@ -75,6 +75,8 @@ void bm_i2c_hal_poll_pause(void *poller, bool paused);
  * kicks the service from the interrupt handler; kicks that arrive before the service runs merge into one run, so
  * the service must read everything the chip has pending. The bm_err_t the service returns is for logging only; it
  * does not stop the service. Returns the handle, or NULL when it cannot.
+ * pin -1 (since i2c-hal 1.3): no line; the service runs only when asked with bm_i2c_hal_irq_after(), for a chip whose
+ * INT line is not wired (the driver reads it on a timer, asking for the next run from inside the service).
  * A handle is for one device; ext-i2c starts a device once and keeps the handle. */
 void *bm_i2c_hal_irq_start(i2c_dev_t *d, int pin);
 /* One more service run after `ms` milliseconds, for a driver that must re-check without an edge (a chip that

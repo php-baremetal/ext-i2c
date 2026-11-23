@@ -136,6 +136,7 @@ PHP_METHOD(I2cBus, onboard)
     object_init_ex(return_value, i2c_bus_ce);
     if (!i2c_bus_open(Z_OBJ_P(return_value), sda, scl, I2C_PORT_AUTO, owner, 2)) {
         zval_ptr_dtor(return_value);
+        ZVAL_NULL(return_value);   /* the caller frees an unused result: not the object freed here */
         RETURN_THROWS();
     }
 }

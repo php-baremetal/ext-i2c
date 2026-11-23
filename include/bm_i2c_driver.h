@@ -36,5 +36,5 @@ void *bm_i2c_dev_state(i2c_dev_t *d);
  * at each edge the executor runs irq.service). Once per device: a second call returns the same handle. Returns
  * the HAL handle (see bm_i2c_hal_irq_* in bm_i2c_hal.h), or NULL after throwing \Error when the driver has no
  * interrupt service or the HAL cannot start it. Call it on the PHP task only. The service lives until shutdown. The pin of the first call is the one
- * in use. */
+ * in use. pin -1 starts a service without a line, run only by bm_i2c_hal_irq_after() (needs i2c-hal 1.3). */
 void *bm_i2c_device_irq(struct _zend_object *dev, int pin);
