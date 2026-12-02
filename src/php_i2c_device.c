@@ -620,7 +620,7 @@ void i2c_device_class_register(void)
     i2c_device_ce->create_object = i2c_device_create;
 
     memcpy(&i2c_device_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-    i2c_device_handlers.offset = XtOffsetOf(i2c_device_object, std);
+    i2c_device_handlers.offset = offsetof(i2c_device_object, std);
     i2c_device_handlers.free_obj = i2c_device_free;
     i2c_device_handlers.clone_obj = NULL;   /* a copy would not own the device: clone throws */
 }

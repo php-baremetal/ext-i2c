@@ -53,12 +53,12 @@ static inline bool i2c_check_addr_hz(uint32_t addr_arg, zend_long addr, uint32_t
 
 static inline i2c_bus_object *i2c_bus_object_from(zend_object *o)
 {
-    return (i2c_bus_object *)((char *)o - XtOffsetOf(i2c_bus_object, std));
+    return (i2c_bus_object *)((char *)o - offsetof(i2c_bus_object, std));
 }
 
 static inline i2c_device_object *i2c_device_object_from(zend_object *o)
 {
-    return (i2c_device_object *)((char *)o - XtOffsetOf(i2c_device_object, std));
+    return (i2c_device_object *)((char *)o - offsetof(i2c_device_object, std));
 }
 
 void i2c_bus_class_register(void);

@@ -229,7 +229,7 @@ void i2c_bus_class_register(void)
     zend_declare_class_constant_long(i2c_bus_ce, "CORE1", sizeof("CORE1") - 1, I2C_OWNER_CORE1);
 
     memcpy(&i2c_bus_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-    i2c_bus_handlers.offset = XtOffsetOf(i2c_bus_object, std);
+    i2c_bus_handlers.offset = offsetof(i2c_bus_object, std);
     i2c_bus_handlers.free_obj = i2c_bus_free;
     i2c_bus_handlers.clone_obj = NULL;   /* a copy would not own the bus: clone throws */
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- Fixed: builds with PHP 8.6, which removed `XtOffsetOf()`: the sources use C's `offsetof()` instead ("implicit declaration of function 'XtOffsetOf'" on PHP 8.6).
+
 ## 1.2.0
 
 - Added: bm_i2c_device_irq() with pin -1 starts a driver's service without a line, run only when the driver asks with bm_i2c_hal_irq_after() (for a chip whose INT line is not wired; needs php-baremetal/i2c-hal 1.3). bm_i2c_hal.h, bm_i2c_driver.h and docs/drivers/writing-a-driver.md describe it; the \Error for a service the HAL cannot start says "without a pin" for -1.
